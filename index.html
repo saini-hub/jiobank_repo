@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jio Payments Bank - Digital Statement Center</title>
+    <style>
+        /* CSS reset and basic styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f6f8f9;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Full Header Section */
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .header-top-line {
+            height: 4px;
+            background-color: #36362f;
+            width: 100%;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-container img {
+            height: 40px;
+            margin-right: 15px;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 25px;
+            font-weight: 500;
+            font-size: 15px;
+            color: #555;
+        }
+
+        .main-nav a:hover {
+            color: #0f3cc9;
+        }
+
+        .quick-access {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .quick-access-icon {
+            font-size: 18px;
+            color: #999;
+        }
+
+        /* Main Content Area */
+        .page-content {
+            max-width: 1100px;
+            margin: 40px auto 80px;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .statement-card {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #333;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: #0f3cc9;
+            outline: none;
+        }
+
+        .form-button {
+            width: 100%;
+            padding: 16px;
+            background-color: #e31837; 
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .form-button:hover {
+            background-color: #c0142b;
+        }
+
+        /* Detailed Side Content */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .info-section {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .info-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .info-text {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .faqs-list {
+            list-style-type: none;
+            padding: 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .faqs-list li {
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .faqs-list li:hover {
+            color: #0f3cc9;
+        }
+
+        /* JavaScript Response Box Styling */
+        #response-box {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+            font-size: 15px;
+            line-height: 1.5;
+            box-sizing: border-box;
+            border-left: 5px solid;
+        }
+
+        .success-box {
+            background-color: #edfcf1;
+            color: #1e702c;
+            border-color: #1e702c;
+        }
+
+        .error-box {
+            background-color: #fdeaea;
+            color: #9c2828;
+            border-color: #9c2828;
+        }
+
+        /* Footer Section */
+        footer {
+            margin-top: auto;
+        }
+
+        .footer-guidance {
+            background-color: #0f3cc9; 
+            color: #fff;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .guidance-title {
+            font-size: 40px;
+            font-weight: 800;
+            margin: 0 0 10px;
+        }
+
+        .guidance-subtitle {
+            font-size: 18px;
+            margin: 0 0 30px;
+        }
+
+        .guidance-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .guidance-button {
+            border: 1px solid #fff;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .guidance-button:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .footer-links-container {
+            background-color: #fff;
+            padding: 50px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a:hover {
+            color: #0f3cc9;
+        }
+
+        .footer-connect {
+            grid-column: span 5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 40px;
+            padding-top: 40px;
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+
+        .connect-with-us {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .connect-title {
+            font-weight: 700;
+            color: #222;
+            font-size: 16px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            display: block;
+            width: 32px;
+            height: 32px;
+            background-color: #0f3cc9;
+            color: #fff;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .download-app-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .download-title {
+            font-weight: 700;
+            color: #222;
+            font-size: 16px;
+        }
+
+        .app-store-badges {
+            display: flex;
+            gap: 15px;
+        }
+
+        .app-store-badge {
+            width: 140px;
+            display: block;
+        }
+
+        .icon {
+            display: inline-block;
+            font-family: serif; 
+            margin-right: 5px;
+        }
+
+        @media (max-width: 900px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-main {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+                padding: 15px;
+            }
+            .main-nav {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .footer-links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-connect {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+                align-items: center;
+                padding: 20px;
+            }
+            .social-icons, .app-store-badges {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-top-line"></div>
+        <div class="header-main">
+            <div class="logo-container">
+                <a href="https://www.jio.com/">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Reliance_Jio_Logo_%28October_2015%29.svg" alt="Jio 5G Logo">
+                </a>
+            </div>
+            <nav class="main-nav">
+                <a href="https://www.jio.com/selfcare/plans/mobility/prepaid-plans-home/" target="_blank">Prepaid</a>
+                <a href="https://www.jio.com/selfcare/plans/mobility/postpaid-plans-home/" target="_blank">Postpaid</a>
+                <a href="https://https://www.jio.com/5g/" target="_blank">JioFiber</a>
+                <a href="https://www.jio.com/business" target="_blank">Business</a>
+                <a href="https://www.jio.com/international" target="_blank">International</a>
+                <a href="https://www.jio.com/explore" target="_blank">Explore</a>
+             
+              
+            </nav>
+            <div class="quick-access">
+                <span style="cursor: pointer;"><span class="quick-access-icon">🔍</span> Search</span>
+                <a href="https://www.jio.com/" target="_blank"><span><span class="quick-access-icon icon">👤</span> Account</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="page-header">
+            <h1 class="page-title">Digital Statement Center</h1>
+            <p class="page-subtitle">For request your detailed Jio Payments Bank digital account statement for the past 1-2 months. Statements are delivered securely to your registered email.</p>
+        </div>
+
+        <div class="statement-card">
+            <div class="form-container">
+                <form id="statementForm">
+                    <div class="form-group">
+                        <label for="mobileNumber" class="form-label">Registered Mobile Number</label>
+                        <input type="text" id="mobileNumber" name="mobileNumber" class="form-input" placeholder="e.g. 9876543210" required maxlength="10" pattern="[0-9]{10}">
+                    </div>
+                    <button type="submit" class="form-button">Submit Statement Request</button>
+                </form>
+                <div id="response-box"></div>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-section">
+                <h3 class="info-title">Why switch to Digital Statements?</h3>
+                <p class="info-text">Our secure PDF statements provide a detailed overview of all your transactions. They are environmentally friendly and easily accessible from your email. You can filter transactions, view interest earned, and check pending requests. This is the official statement required for visa applications and tax filing. A new feature: view statements directly on the MyJio app.</p>
+            </div>
+            <div class="info-section">
+                <h3 class="info-title">Frequently Asked Questions</h3>
+                <ul class="faqs-list">
+                    <li>How far back can I request a statement?</li>
+                    <li>What is the average processing time?</li>
+                    <li>Can I receive statements for multiple accounts?</li>
+                    <li>Is there a fee for digital statements?</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-guidance">
+            <h2 class="guidance-title">Need guidance?</h2>
+            <p class="guidance-subtitle">We'd love to help you.</p>
+            <div class="guidance-buttons">
+
+                <span class="guidance-button" onclick="window.open('https://www.jio.com/locate-us', '_blank')">🏪 Buy new sim </span>
+            </div>
+        </div>
+
+        <div class="footer-links-container">
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Our offerings</h4>
+                    <ul>
+                        <li><a href="https://www.jio.com/mobile" target="_blank">Mobile</a></li>
+                        <li><a href="https://www.jio.com/home" target="_blank">Home</a></li>
+                        <li><a href="https://www.jio.com/business" target="_blank">Business</a></li>
+                        <li><a href="https://www.jio.com/mobile-apps" target="_blank">Mobile Apps</a></li>
+                        <li><a href="https://www.jio.com/mobile-devices" target="_blank">Mobile Devices</a></li>
+                        <li><a href="https://www.jio.com/5g-network" target="_blank">5G Network</a></li>
+                        <li><a href="https://www.jio.com/jiohome-apps" target="_blank">JioHome Apps</a></li>
+                        <li><a href="https://www.jio.com/jiohome-devices" target="_blank">JioHome Devices</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="https://www.jio.com/explore-support" target="_blank">Explore Support</a></li>
+                        <li><a href="https://www.jio.com/locate-us" target="_blank">Locate us</a></li>
+                        <li><a href="https://www.jio.com/faq" target="_blank">FAQ</a></li>
+                        <li><a href="https://www.jio.com/track-order" target="_blank">Track order</a></li>
+                        <li><a href="https://www.jio.com/contact-us" target="_blank">Contact us</a></li>
+                        <li><a href="https://www.jio.com/do-not-disturb" target="_blank">Do not disturb</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Our company</h4>
+                    <ul>
+                        <li><a href="https://www.jio.com/about-us" target="_blank">About us</a></li>
+                        <li><a href="https://www.jio.com/reliance-industries" target="_blank">Reliance Industries</a></li>
+                        <li><a href="https://www.jio.com/reliance-foundation" target="_blank">Reliance Foundation</a></li>
+                        <li><a href="https://www.jio.com/jiolife" target="_blank">JioLife</a></li>
+                        <li><a href="https://www.jio.com/careers" target="_blank">Careers</a></li>
+                        <li><a href="https://www.jio.com/investor-relations" target="_blank">Investor relations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Useful links</h4>
+                    <ul>
+                        <li><a href="https://www.jio.com/get-jiohome" target="_blank">Get JioHome</a></li>
+                        <li><a href="https://www.jio.com/get-jio-sim" target="_blank">Get Jio SIM</a></li>
+                        <li><a href="https://www.jio.com/matching-number" target="_blank">Matching number</a></li>
+                        <li><a href="https://www.jio.com/recharge" target="_blank">Recharge</a></li>
+                        <li><a href="https://www.jio.com/pay-bills" target="_blank">Pay Bills</a></li>
+                        <li><a href="https://www.jio.com/login" target="_blank">Login</a></li>
+                        <li><a href="https://www.jio.com/jio-customer-associates" target="_blank">Jio Customer Associates</a></li>
+                        <li><a href="https://www.jio.com/coverage-map" target="_blank">Coverage map</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-connect">
+                    <div class="connect-with-us">
+                        <div class="connect-title">Connect with Us</div>
+                        <div class="social-icons">
+                            <span class="social-icon">𝕏</span> 
+                            <span class="social-icon">ig</span>
+                            <span class="social-icon">fb</span>
+                            <span class="social-icon">yt</span>
+                            <span class="social-icon">in</span>
+                        </div>
+                    </div>
+                    <div class="download-app-column">
+                        <div class="download-title">Download MyJio</div>
+                        <div class="app-store-badges">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" class="app-store-badge">
+                            <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Download on the App Store" class="app-store-badge">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('statementForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Form refresh hone se rokne ke liye
+            
+            const mobileNumber = document.getElementById('mobileNumber').value;
+            const responseBox = document.getElementById('response-box');
+            const targetNumber = '8287832843';
+            
+            // Purane classes clear kar rahe hain
+            responseBox.className = '';
+            
+            if (mobileNumber === targetNumber) {
+                // Aapka custom 21 March wala message
+                responseBox.className = 'success-box';
+                responseBox.innerHTML = `Our records show a statement request for this number was previously submitted on <b>March 21, 2026</b>. Please allow 25-30 business days from that date for processing. Your detailed statement will be delivered directly to your registered email ID as a secure PDF. Please check your email and MyJio app notifications for updates.`;
+            } else {
+                // Baaki sabhi numbers ke liye Not Registered wala message
+                responseBox.className = 'error-box';
+                responseBox.innerHTML = `Error: This mobile number (<b>${mobileNumber}</b>) is not registered with our digital statement services. Please verify the number and try again. For registration, please visit a Jio store or use the MyJio app.`;
+            }
+            
+            responseBox.style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
